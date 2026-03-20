@@ -47,7 +47,7 @@ type SignatureDatabase struct {
 	Signatures map[string]Signature
 }
 
-func loadSignatures(path string) (*SignatureDatabase, error) {
+func LoadSignatures(path string) (*SignatureDatabase, error) {
 	file, err := os.Open(path)
 	if err != nil {
 		return nil, fmt.Errorf("Could not open signature database: %w", err)
@@ -91,7 +91,7 @@ func (db *SignatureDatabase) lookup(hash string) (Signature, bool) {
 	return signature, found
 }
 
-func (db *SignatureDatabase) size() int {
+func (db *SignatureDatabase) Size() int {
 	return len(db.Signatures)
 }
 
@@ -175,7 +175,7 @@ func ScanDirectory(dirPath string, db *SignatureDatabase) []ScanResult {
 	})
 
 	if err != nil {
-		fmt.Errorf("Directory walk for %s failed: %w\n", dirPath, err)
+		fmt.Fprintf(os.Stderr, "[ERROR] Directory walk failed: %v\n", err)
 	}
 
 	return results
